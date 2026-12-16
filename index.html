@@ -4,9 +4,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tabdeb</title>
+
+  <!-- Polices Google : Fraunces (titres, avec empattements) et Nunito (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Notre feuille de style -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Bonjour Steven 👋</h1>
-  <p>Tabdeb est en ligne.</p>
+
+  <!-- Collines du fond de page (décor, ignoré par les lecteurs d'écran) -->
+  <svg class="collines" aria-hidden="true" viewBox="0 0 390 300" preserveAspectRatio="none">
+    <path d="M0 120 C80 80 160 110 240 90 S350 70 390 95 L390 300 L0 300Z" fill="#E3E2D2"/>
+    <path d="M0 170 C90 140 170 165 260 150 S360 135 390 150 L390 300 L0 300Z" fill="#C9D1BC"/>
+    <path d="M0 225 C100 200 190 225 280 210 S370 200 390 208 L390 300 L0 300Z" fill="#A8B79C"/>
+    <path d="M0 270 C110 250 210 268 300 258 S370 250 390 255 L390 300 L0 300Z" fill="#8A9E80"/>
+  </svg>
+
+  <main class="tableau">
+
+    <!-- ============ BANNIÈRE ============ -->
+    <section class="banniere" id="banniere" aria-label="Date du jour">
+      <!-- L'image change chaque mois : c'est app.js qui choisit le fichier -->
+      <img class="banniere-fond" id="banniere-fond" src="img/bannieres/defaut.svg" alt="">
+      <div class="banniere-texte">
+        <p class="banniere-jour" id="banniere-jour">&nbsp;</p>
+        <svg class="banniere-ornement" aria-hidden="true" width="120" height="12" viewBox="0 0 120 12" fill="none" stroke="currentColor" stroke-linecap="round">
+          <path d="M6 6 H48 M72 6 H114" stroke-width="1"/>
+          <path d="M60 1 V11 M55.7 3.5 L64.3 8.5 M55.7 8.5 L64.3 3.5" stroke-width="1.3"/>
+        </svg>
+        <h1 class="banniere-date" id="banniere-date">&nbsp;</h1>
+        <!-- La pastille anniversaire viendra ici à l'étape 6 -->
+      </div>
+    </section>
+
+    <!-- ============ CARTES ============ -->
+    <!-- Chaque carte a une classe "carte" (le style commun)
+         et une classe "carte-xxx" (sa place dans la grille sur PC). -->
+
+    <section class="carte carte-rdv" aria-labelledby="rdv-titre">
+      <h2 id="rdv-titre">Prochains rendez-vous</h2>
+      <p class="bientot">Arrive à l'étape 8.</p>
+    </section>
+
+    <section class="carte carte-meteo" aria-labelledby="meteo-titre">
+      <div class="carte-entete">
+        <h2 id="meteo-titre">Météo</h2>
+        <span class="carte-info">Saint-Nazaire</span>
+      </div>
+      <p class="bientot">Arrive à l'étape 7.</p>
+    </section>
+
+    <section class="carte carte-muscu" aria-labelledby="muscu-titre">
+      <div class="carte-entete">
+        <h2 id="muscu-titre">Muscu</h2>
+        <span class="carte-info">Objectif 4 / semaine</span>
+      </div>
+      <p class="bientot">Arrive à l'étape 4.</p>
+    </section>
+
+    <section class="carte carte-etirements" aria-labelledby="etirements-titre">
+      <div class="carte-entete">
+        <h2 id="etirements-titre">Étirements</h2>
+        <span class="carte-info">Objectif 3 / semaine</span>
+      </div>
+      <p class="bientot">Arrive à l'étape 4.</p>
+    </section>
+
+    <section class="carte carte-livres" aria-labelledby="livres-titre">
+      <h2 id="livres-titre">Livres</h2>
+      <p class="bientot">Arrive à l'étape 5.</p>
+    </section>
+
+  </main>
+
+  <!-- Le JavaScript en dernier : la page est déjà construite quand il s'exécute -->
+  <script src="app.js"></script>
 </body>
 </html>
