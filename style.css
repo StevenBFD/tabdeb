@@ -65,7 +65,7 @@ body {
    ========================================================= */
 .banniere {
   position: relative;          /* sert de repère au texte posé dessus */
-  aspect-ratio: 358 / 250;     /* garde les proportions du dessin */
+  aspect-ratio: 358 / 215;     /* garde les proportions du dessin */
   border-radius: var(--arrondi);
   overflow: hidden;            /* coupe le dessin aux coins arrondis */
   box-shadow: var(--ombre);
@@ -80,6 +80,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;        /* garde le haut (ciel, guirlande), coupe le bas (neige) */
 }
 
 .banniere-texte {
