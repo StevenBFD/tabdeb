@@ -23,7 +23,31 @@
     <path d="M0 270 C110 250 210 268 300 258 S370 250 390 255 L390 300 L0 300Z" fill="#8A9E80"/>
   </svg>
 
-  <main class="tableau">
+  <!-- ============ ÉCRAN DE CONNEXION ============
+       Visible seulement quand tu n'es pas connecté (auth.js s'en occupe).
+       "hidden" = caché au départ, pour ne rien montrer avant de savoir qui tu es. -->
+  <main class="connexion" id="ecran-connexion" hidden>
+    <form class="carte connexion-carte" id="form-connexion">
+      <h1>Tabdeb</h1>
+      <p class="connexion-intro">Connecte-toi pour voir ton tableau de bord.</p>
+
+      <label for="email">E-mail</label>
+      <!-- autocomplete : aide le gestionnaire de mots de passe à remplir les champs -->
+      <input type="email" id="email" autocomplete="username" required>
+
+      <label for="mot-de-passe">Mot de passe</label>
+      <input type="password" id="mot-de-passe" autocomplete="current-password" required>
+
+      <!-- Le message d'erreur s'affiche ici. role="alert" : il est lu par les lecteurs d'écran -->
+      <p class="connexion-erreur" id="connexion-erreur" role="alert"></p>
+
+      <button type="submit" class="bouton" id="bouton-connexion">Se connecter</button>
+    </form>
+  </main>
+
+  <!-- ============ TABLEAU DE BORD ============
+       Caché tant que tu n'es pas connecté. -->
+  <main class="tableau" id="tableau" hidden>
 
     <!-- ============ BANNIÈRE ============ -->
     <section class="banniere" id="banniere" aria-label="Date du jour">
@@ -78,9 +102,21 @@
       <p class="bientot">Arrive à l'étape 5.</p>
     </section>
 
+    <!-- Bouton de déconnexion, en bas du tableau -->
+    <div class="pied">
+      <button type="button" class="bouton-discret" id="bouton-deconnexion">Se déconnecter</button>
+    </div>
+
   </main>
 
   <!-- Le JavaScript en dernier : la page est déjà construite quand il s'exécute -->
+  <!-- 1. La bibliothèque officielle Supabase (version 2), chargée depuis un CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- 2. L'adresse de TON projet et ta clé publique -->
+  <script src="config.js"></script>
+  <!-- 3. La connexion / déconnexion -->
+  <script src="auth.js"></script>
+  <!-- 4. La bannière et la date -->
   <script src="app.js"></script>
 </body>
 </html>

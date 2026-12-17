@@ -29,6 +29,10 @@
    ========================================================= */
 * { box-sizing: border-box; } /* les tailles incluent les marges intérieures */
 
+/* Un élément marqué "hidden" dans le HTML reste caché,
+   même si une autre règle lui donne un display (flex, grid...). */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -65,7 +69,7 @@ body {
    ========================================================= */
 .banniere {
   position: relative;          /* sert de repère au texte posé dessus */
-  aspect-ratio: 358 / 215;     /* garde les proportions du dessin */
+  aspect-ratio: 358 / 215;     /* un peu moins haut que le dessin (358 x 250) : le bas est coupé */
   border-radius: var(--arrondi);
   overflow: hidden;            /* coupe le dessin aux coins arrondis */
   box-shadow: var(--ombre);
@@ -79,7 +83,7 @@ body {
   inset: 0;                    /* = colle aux 4 bords */
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover;           /* remplit le cadre sans déformer le dessin */
   object-position: top;        /* garde le haut (ciel, guirlande), coupe le bas (neige) */
 }
 
@@ -152,7 +156,90 @@ body {
 }
 
 /* =========================================================
-   6. MISE EN PAGE ORDI (écran de 900 px de large ou plus)
+   6. ÉCRAN DE CONNEXION
+   ========================================================= */
+.connexion {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;          /* centre la carte verticalement */
+  justify-content: center;      /* et horizontalement */
+  padding: var(--espace);
+}
+
+.connexion-carte {
+  width: 100%;
+  max-width: 380px;
+  gap: 10px;
+}
+
+.connexion-carte h1 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 32px;
+  color: var(--foret);
+}
+
+.connexion-intro { margin: 0 0 8px; color: var(--texte-doux); }
+
+.connexion-carte label { font-weight: 700; font-size: 14px; }
+
+.connexion-carte input {
+  font: inherit;
+  font-size: 16px;              /* 16 px minimum : évite le zoom automatique sur téléphone */
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid #CFC6B4;
+  border-radius: 14px;
+  background: #FFFDF8;
+  color: var(--texte);
+}
+
+.connexion-carte input:focus {
+  outline: 3px solid rgba(156, 175, 136, 0.5);  /* contour sauge quand on est dans le champ */
+  border-color: var(--foret);
+}
+
+.connexion-erreur {
+  margin: 0;
+  min-height: 1.2em;            /* garde la place, pour que rien ne bouge quand l'erreur apparaît */
+  color: #A23E2A;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* =========================================================
+   7. BOUTONS
+   ========================================================= */
+.bouton {
+  font: inherit;
+  font-weight: 700;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--foret);
+  color: #FBF5EA;
+  cursor: pointer;
+}
+
+.bouton:disabled { opacity: 0.6; cursor: wait; }  /* pendant la connexion */
+
+.bouton-discret {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid #CFC6B4;
+  border-radius: 999px;
+  background: var(--fond-carte);
+  color: var(--texte-doux);
+  cursor: pointer;
+}
+
+.pied { display: flex; justify-content: center; }
+
+/* =========================================================
+   8. MISE EN PAGE ORDI (écran de 900 px de large ou plus)
    Tout ce qui est dans ce bloc ne s'applique QUE sur grand écran.
    On passe en grille de 3 colonnes, et on dit où va chaque carte.
    ========================================================= */
@@ -166,7 +253,8 @@ body {
     grid-template-areas:
       "banniere  meteo       livres"
       "rdv       muscu       livres"
-      "rdv       etirements  livres";
+      "rdv       etirements  livres"
+      "pied      pied        pied";
     align-items: start;
   }
 
@@ -176,4 +264,5 @@ body {
   .carte-muscu      { grid-area: muscu; }
   .carte-etirements { grid-area: etirements; }
   .carte-livres     { grid-area: livres; }
+  .pied             { grid-area: pied; }
 }
