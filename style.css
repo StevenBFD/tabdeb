@@ -277,6 +277,7 @@ body {
 .livre-auteur, .livre-pages { font-size: 14px; color: var(--texte-doux); }
 .livre .barre-remplie { background: var(--terracotta); }
 
+.livre.cliquable { cursor: pointer; }
 .livre-entete { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 
 /* Bouton crayon ✎ : discret, mais assez grand pour le doigt */

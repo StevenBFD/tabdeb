@@ -97,7 +97,9 @@ function dessinerEnCours(livres) {
       bloc.appendChild(creer('p', 'livre-pages',
         'Page ' + livre.page_actuelle + ' / ' + livre.pages_total + ' · ' + pourcent + ' %'));
     } else {
-      bloc.appendChild(creer('p', 'livre-pages', 'Page ' + livre.page_actuelle));
+      // Livre ajouté sans nombre de pages : on invite à le compléter
+      bloc.appendChild(creer('p', 'livre-pages',
+        'Page ' + livre.page_actuelle + ' · ajoute le nombre de pages avec ✎ pour voir la barre'));
     }
 
     // Ligne d'actions : changer la page + terminer
@@ -123,7 +125,16 @@ function dessinerEnCours(livres) {
     boutonFini.addEventListener('click', () => terminerLivre(livre, boutonFini));
 
     actions.append(champPage, boutonPage, boutonFini);
+    actions.hidden = true;               // caché par défaut : carte plus épurée
     bloc.appendChild(actions);
+
+    // Toucher le livre affiche / cache la ligne « page + OK + Terminé »
+    bloc.classList.add('cliquable');
+    bloc.addEventListener('click', (e) => {
+      if (e.target.closest('button, input')) return;   // pas quand on clique sur un bouton ou le champ
+      actions.hidden = !actions.hidden;
+      if (!actions.hidden) champPage.focus();
+    });
     zoneEnCours.appendChild(bloc);
   });
 }
