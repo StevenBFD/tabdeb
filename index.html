@@ -11,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Notre feuille de style -->
-  <!-- ?v=4 : numéro de version. Le changer oblige le téléphone à recharger le fichier
+  <!-- ?v=8 : numéro de version. Le changer oblige le téléphone à recharger le fichier
        au lieu de garder l'ancien en mémoire (le "cache"). -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -71,13 +71,21 @@
          et une classe "carte-xxx" (sa place dans la grille sur PC). -->
 
     <section class="carte carte-rdv" aria-labelledby="rdv-titre">
-      <h2 id="rdv-titre">Prochains rendez-vous</h2>
+      <h2 id="rdv-titre">
+          <!-- Logo calendrier -->
+          <svg class="carte-icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" fill="currentColor" fill-opacity="0.15"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="15" r="1" fill="currentColor"/></svg>
+          Prochains rendez-vous
+        </h2>
       <p class="bientot">Arrive à l'étape 8.</p>
     </section>
 
     <section class="carte carte-meteo" aria-labelledby="meteo-titre">
       <div class="carte-entete">
-        <h2 id="meteo-titre">Météo</h2>
+        <h2 id="meteo-titre">
+          <!-- Logo soleil et nuage -->
+          <svg class="carte-icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.5"/><path d="M9 2.5v1.2M3.7 4.7l.9.9M2.5 9h1.2M14.3 4.7l-.9.9"/><path d="M8.5 20h8.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.3A2.9 2.9 0 0 0 8.5 20z" fill="#FBF7F0"/><path d="M8.5 20h8.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.3A2.9 2.9 0 0 0 8.5 20z" fill="currentColor" fill-opacity="0.15"/></svg>
+          Météo
+        </h2>
         <span class="carte-info">Saint-Nazaire</span>
       </div>
       <p class="bientot">Arrive à l'étape 7.</p>
@@ -86,7 +94,11 @@
     <!-- data-type = la valeur enregistrée dans Supabase, data-objectif = le nombre de ronds -->
     <section class="carte carte-muscu carte-seances" data-type="muscu" data-objectif="4" aria-labelledby="muscu-titre">
       <div class="carte-entete">
-        <h2 id="muscu-titre">Muscu</h2>
+        <h2 id="muscu-titre">
+          <!-- Logo haltère -->
+          <svg class="carte-icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="6.5" width="3" height="11" rx="1" fill="currentColor" fill-opacity="0.15"/><rect x="16.5" y="6.5" width="3" height="11" rx="1" fill="currentColor" fill-opacity="0.15"/><path d="M7.5 12h9M2.5 9.5v5M21.5 9.5v5"/></svg>
+          Muscu
+        </h2>
         <span class="carte-info">Objectif 4 / semaine</span>
       </div>
       <p class="compteur">
@@ -103,7 +115,11 @@
     <!-- data-type = la valeur enregistrée dans Supabase, data-objectif = le nombre de ronds -->
     <section class="carte carte-etirements carte-seances" data-type="etirement" data-objectif="3" aria-labelledby="etirements-titre">
       <div class="carte-entete">
-        <h2 id="etirements-titre">Étirements</h2>
+        <h2 id="etirements-titre">
+          <!-- Logo silhouette qui s’étire -->
+          <svg class="carte-icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2" fill="currentColor" fill-opacity="0.15"/><path d="M12 7.5v6.5M12 9.5L6.5 5.5M12 9.5l5.5-4M12 14l-5 6M12 14l5 6"/></svg>
+          Étirements
+        </h2>
         <span class="carte-info">Objectif 3 / semaine</span>
       </div>
       <p class="compteur">
@@ -118,8 +134,46 @@
     </section>
 
     <section class="carte carte-livres" aria-labelledby="livres-titre">
-      <h2 id="livres-titre">Livres</h2>
-      <p class="bientot">Arrive à l'étape 5.</p>
+      <h2 id="livres-titre">
+        <!-- Petit logo livre ouvert (dessiné en SVG, prend la couleur de la carte) -->
+        <svg class="carte-icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z" fill="currentColor" fill-opacity="0.15"/>
+          <path d="M12 6.5v13"/>
+        </svg>
+        Livres
+      </h2>
+
+      <h3 class="livres-sous-titre">En cours</h3>
+      <!-- Remplie par livres.js -->
+      <div class="livres-en-cours" id="livres-en-cours"></div>
+
+      <button type="button" class="bouton-petit" id="bouton-ajouter-livre">+ Ajouter un livre</button>
+
+      <!-- Formulaire d'ajout, caché tant qu'on n'a pas cliqué sur « Ajouter » -->
+      <!-- Formulaire d'ajout ET de modification, caché tant qu'on n'a pas cliqué -->
+      <form class="form-livre" id="form-livre" hidden>
+        <p class="form-livre-titre" id="form-livre-titre">Nouveau livre</p>
+        <label for="livre-titre">Titre</label>
+        <input class="champ" id="livre-titre" maxlength="200" required>
+        <label for="livre-auteur">Auteur <span class="facultatif">(facultatif)</span></label>
+        <input class="champ" id="livre-auteur" maxlength="200">
+        <label for="livre-pages">Nombre de pages <span class="facultatif">(facultatif)</span></label>
+        <input class="champ" id="livre-pages" type="number" inputmode="numeric" min="1">
+        <div class="form-livre-boutons">
+          <button type="submit" class="bouton-petit plein" id="bouton-envoyer-livre">Ajouter</button>
+          <button type="button" class="bouton-petit" id="bouton-annuler-livre">Annuler</button>
+        </div>
+        <!-- Ces 2 boutons n'apparaissent qu'en modification -->
+        <div class="form-livre-boutons">
+          <button type="button" class="bouton-petit" id="bouton-remettre-en-cours" hidden>Remettre en cours</button>
+          <button type="button" class="bouton-petit danger" id="bouton-supprimer-livre" hidden>Supprimer</button>
+        </div>
+      </form>
+
+      <h3 class="livres-sous-titre">Derniers lus</h3>
+      <ul class="livres-finis" id="livres-finis"></ul>
+
+      <p class="seances-erreur" id="livres-erreur" role="alert"></p>
     </section>
 
     <!-- Bouton de déconnexion, en bas du tableau -->
@@ -133,12 +187,14 @@
   <!-- 1. La bibliothèque officielle Supabase (version 2), chargée depuis un CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- 2. L'adresse de TON projet et ta clé publique -->
-  <script src="config.js?v=4"></script>
+  <script src="config.js?v=8"></script>
   <!-- 3. La connexion / déconnexion -->
-  <script src="auth.js?v=4"></script>
+  <script src="auth.js?v=8"></script>
   <!-- 4. La bannière et la date -->
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=8"></script>
   <!-- 5. Les cartes Muscu et Étirements -->
-  <script src="seances.js?v=4"></script>
+  <script src="seances.js?v=8"></script>
+  <!-- 6. La carte Livres (après seances.js : elle utilise aujourdhuiParis) -->
+  <script src="livres.js?v=8"></script>
 </body>
 </html>

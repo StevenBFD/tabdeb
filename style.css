@@ -136,9 +136,15 @@ body {
   color: var(--foret);
 }
 
+/* Titre de carte avec un petit logo devant */
+.carte h2:has(.carte-icone) { display: flex; align-items: center; gap: 8px; }
+.carte-rdv   { --couleur: var(--foret); }
+.carte-meteo { --couleur: #C98A2E; }   /* ambre un peu plus foncé, lisible sur crème */
+.carte-icone { width: 24px; height: 24px; flex-shrink: 0; color: var(--couleur, var(--sauge)); }
+
 .carte-entete {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
@@ -242,6 +248,111 @@ body {
 
 .seances-erreur { margin: 0; color: #A23E2A; font-weight: 600; font-size: 14px; }
 .seances-erreur:empty { display: none; }   /* ne prend pas de place s'il n'y a pas d'erreur */
+
+/* ---------- Carte Livres ---------- */
+.carte-livres { --couleur: var(--terracotta); }
+
+.livres-sous-titre {
+  margin: 4px 0 -4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.livres-en-cours { display: flex; flex-direction: column; gap: 12px; }
+
+.livre {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(242, 212, 207, 0.35);   /* rose pâle très léger */
+}
+
+.livre p { margin: 0; }
+.livre-titre { font-family: var(--police-titre); font-size: 18px; color: var(--foret); }
+.livre-auteur, .livre-pages { font-size: 14px; color: var(--texte-doux); }
+.livre .barre-remplie { background: var(--terracotta); }
+
+.livre-entete { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+
+/* Bouton crayon ✎ : discret, mais assez grand pour le doigt */
+.bouton-crayon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  margin: -6px -6px -6px 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texte-doux);
+  font-size: 18px;
+  cursor: pointer;
+}
+.bouton-crayon:hover { background: rgba(201, 120, 93, 0.12); color: var(--terracotta); }
+
+.livre-actions { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+
+.livres-vide { margin: 0; color: var(--texte-doux); font-style: italic; list-style: none; }
+
+.livres-finis { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+
+.livre-fini {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #E8E0D0;
+  font-size: 15px;
+}
+.livre-fini:last-child { border-bottom: 0; }
+.livre-fini strong { color: var(--foret); }
+.livre-fini { align-items: center; }
+.livre-fini-texte { flex: 1; }
+.livre-fini-date { flex-shrink: 0; font-size: 13px; color: var(--texte-doux); }
+
+/* Formulaire d'ajout */
+.form-livre { display: flex; flex-direction: column; gap: 6px; }
+.form-livre label { font-weight: 700; font-size: 14px; }
+.facultatif { font-weight: 400; color: var(--texte-doux); }
+.form-livre-boutons { display: flex; gap: 8px; margin-top: 6px; }
+.form-livre-titre { margin: 0 0 4px; font-family: var(--police-titre); font-size: 18px; color: var(--foret); }
+.bouton-petit.danger { --couleur: #A23E2A; }   /* rouge pour Supprimer */
+
+/* Champ de saisie commun */
+.champ {
+  font: inherit;
+  font-size: 16px;               /* évite le zoom automatique sur téléphone */
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid #CFC6B4;
+  border-radius: 12px;
+  background: #FFFDF8;
+  color: var(--texte);
+}
+.champ:focus { outline: 3px solid rgba(156, 175, 136, 0.5); border-color: var(--foret); }
+.champ-page { width: 90px; }
+
+/* Petit bouton commun (contour de la couleur de la carte, ou plein) */
+.bouton-petit {
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--couleur, var(--foret));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--couleur, var(--foret));
+  cursor: pointer;
+  align-self: flex-start;
+}
+.bouton-petit.plein { background: var(--couleur, var(--foret)); color: #FBF5EA; }
+.bouton-petit:disabled { opacity: 0.6; cursor: wait; }
+.livre-actions .bouton-petit { align-self: auto; }
 
 /* =========================================================
    6. ÉCRAN DE CONNEXION
