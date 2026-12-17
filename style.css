@@ -155,6 +155,103 @@ body {
   font-style: italic;
 }
 
+/* ---------- Cartes Muscu et Étirements ---------- */
+/* Chaque carte a sa couleur, réutilisée par les ronds et le bouton bonus */
+.carte-muscu      { --couleur: #5E7F5B; }
+.carte-etirements { --couleur: #5C7E72; }
+
+.compteur { margin: 0; color: var(--texte-doux); font-weight: 600; }
+
+.compteur-chiffre {
+  font-family: var(--police-titre);
+  font-size: 28px;
+  color: var(--foret);
+  margin-right: 4px;
+}
+
+.compteur-bravo { color: var(--terracotta); font-weight: 700; }
+
+.ronds {
+  display: flex;
+  flex-wrap: wrap;              /* les bonus passent à la ligne si besoin */
+  gap: 10px 14px;
+}
+
+.rond {
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--texte-doux);
+}
+
+.rond:disabled { cursor: wait; opacity: 0.6; }
+
+.rond-cercle {
+  width: 48px;                  /* 48 px : assez grand pour le doigt */
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.rond.vide .rond-cercle { border: 2px dashed #BFB5A2; }
+.rond.vide:hover .rond-cercle { border-color: var(--couleur); background: rgba(156, 175, 136, 0.15); }
+
+.rond.fait .rond-cercle { background: var(--couleur); color: #FBF5EA; }
+.rond.bonus .rond-cercle { background: var(--ambre); }   /* les séances en plus, en ambre */
+
+.rond-texte { font-size: 12px; font-weight: 600; }
+
+.barre {
+  height: 8px;
+  border-radius: 999px;
+  background: #E8E0D0;
+  overflow: hidden;
+}
+
+.barre-remplie {
+  height: 100%;
+  width: 0;
+  background: var(--ambre);
+  border-radius: 999px;
+  transition: width 0.4s ease;  /* la barre se remplit en douceur */
+}
+
+.seances-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.seances-note { font-size: 13px; color: var(--texte-doux); }
+
+.bouton-bonus {
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--couleur);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--couleur);
+  cursor: pointer;
+}
+
+.seances-erreur { margin: 0; color: #A23E2A; font-weight: 600; font-size: 14px; }
+.seances-erreur:empty { display: none; }   /* ne prend pas de place s'il n'y a pas d'erreur */
+
 /* =========================================================
    6. ÉCRAN DE CONNEXION
    ========================================================= */

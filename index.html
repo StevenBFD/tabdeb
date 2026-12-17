@@ -81,20 +81,44 @@
       <p class="bientot">Arrive à l'étape 7.</p>
     </section>
 
-    <section class="carte carte-muscu" aria-labelledby="muscu-titre">
+    <!-- data-type = la valeur enregistrée dans Supabase, data-objectif = le nombre de ronds -->
+    <section class="carte carte-muscu carte-seances" data-type="muscu" data-objectif="4" aria-labelledby="muscu-titre">
       <div class="carte-entete">
         <h2 id="muscu-titre">Muscu</h2>
         <span class="carte-info">Objectif 4 / semaine</span>
       </div>
-      <p class="bientot">Arrive à l'étape 4.</p>
+      <p class="compteur">
+        <span class="compteur-chiffre">0/4</span> cette semaine
+        <span class="compteur-bravo" hidden>· Objectif atteint !</span>
+      </p>
+      <!-- Les ronds sont fabriqués par seances.js -->
+      <div class="ronds"></div>
+      <div class="barre" aria-hidden="true"><div class="barre-remplie"></div></div>
+      <div class="seances-pied">
+        <span class="seances-note">Remise à zéro lundi</span>
+        <button type="button" class="bouton-bonus" hidden>+ Séance bonus</button>
+      </div>
+      <p class="seances-erreur" role="alert"></p>
     </section>
 
-    <section class="carte carte-etirements" aria-labelledby="etirements-titre">
+    <!-- data-type = la valeur enregistrée dans Supabase, data-objectif = le nombre de ronds -->
+    <section class="carte carte-etirements carte-seances" data-type="etirement" data-objectif="3" aria-labelledby="etirements-titre">
       <div class="carte-entete">
         <h2 id="etirements-titre">Étirements</h2>
         <span class="carte-info">Objectif 3 / semaine</span>
       </div>
-      <p class="bientot">Arrive à l'étape 4.</p>
+      <p class="compteur">
+        <span class="compteur-chiffre">0/3</span> cette semaine
+        <span class="compteur-bravo" hidden>· Objectif atteint !</span>
+      </p>
+      <!-- Les ronds sont fabriqués par seances.js -->
+      <div class="ronds"></div>
+      <div class="barre" aria-hidden="true"><div class="barre-remplie"></div></div>
+      <div class="seances-pied">
+        <span class="seances-note">Remise à zéro lundi</span>
+        <button type="button" class="bouton-bonus" hidden>+ Séance bonus</button>
+      </div>
+      <p class="seances-erreur" role="alert"></p>
     </section>
 
     <section class="carte carte-livres" aria-labelledby="livres-titre">
@@ -118,5 +142,7 @@
   <script src="auth.js"></script>
   <!-- 4. La bannière et la date -->
   <script src="app.js"></script>
+  <!-- 5. Les cartes Muscu et Étirements -->
+  <script src="seances.js"></script>
 </body>
 </html>
