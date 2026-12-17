@@ -226,17 +226,8 @@ body {
   transition: width 0.4s ease;  /* la barre se remplit en douceur */
 }
 
-.seances-pied {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 36px;
-}
-
-.seances-note { font-size: 13px; color: var(--texte-doux); }
-
 .bouton-bonus {
+  align-self: flex-start;       /* le bouton garde sa taille, à gauche */
   font: inherit;
   font-weight: 700;
   font-size: 14px;
