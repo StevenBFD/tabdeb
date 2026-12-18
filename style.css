@@ -545,6 +545,46 @@ body {
   .banniere-meteo { display: none; }
 }
 
+/* ---------- Carte Prochains rendez-vous ---------- */
+.liste-rdv { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.rdv { display: flex; align-items: center; gap: 14px; }
+
+/* Pastille de date à gauche */
+.rdv-date {
+  flex-shrink: 0;
+  width: 54px;
+  padding: 6px 0;
+  border-radius: 14px;
+  background: rgba(156, 175, 136, 0.22);   /* sauge léger */
+  color: var(--foret);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+.rdv-date.rdv-aujourdhui { background: var(--foret); color: #FBF5EA; }   /* aujourd'hui = foncé */
+.rdv-date-jour { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.rdv-date-num { font-family: var(--police-titre); font-size: 22px; }
+.rdv-date-mois { font-size: 11px; }
+
+.rdv-texte { min-width: 0; }   /* permet de couper un titre trop long */
+.rdv-texte p { margin: 0; }
+.rdv-titre { font-weight: 700; color: var(--texte); overflow-wrap: anywhere; }
+.rdv-horaire { font-size: 14px; color: var(--texte-doux); }
+.rdv-encours {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ambre);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.rdv-maj { margin: 0; font-size: 12px; color: var(--texte-doux); }
+.rdv-maj:empty { display: none; }
+
 /* =========================================================
    6. ÉCRAN DE CONNEXION
    ========================================================= */
