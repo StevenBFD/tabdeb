@@ -11,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Notre feuille de style -->
-  <!-- ?v=12 : numéro de version. Le changer oblige le téléphone à recharger le fichier
+  <!-- ?v=15 : numéro de version. Le changer oblige le téléphone à recharger le fichier
        au lieu de garder l'ancien en mémoire (le "cache"). -->
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -55,6 +55,8 @@
     <section class="banniere" id="banniere" aria-label="Date du jour">
       <!-- L'image change chaque mois : c'est app.js qui choisit le fichier -->
       <img class="banniere-fond" id="banniere-fond" src="img/bannieres/defaut.svg" alt="">
+      <!-- Pluie ou neige animée selon la météo (meteo.js) -->
+      <div class="banniere-meteo" id="banniere-meteo" aria-hidden="true"></div>
       <div class="banniere-texte">
         <p class="banniere-jour" id="banniere-jour">&nbsp;</p>
         <svg class="banniere-ornement" aria-hidden="true" width="120" height="12" viewBox="0 0 120 12" fill="none" stroke="currentColor" stroke-linecap="round">
@@ -87,9 +89,13 @@
           <svg class="carte-icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.5"/><path d="M9 2.5v1.2M3.7 4.7l.9.9M2.5 9h1.2M14.3 4.7l-.9.9"/><path d="M8.5 20h8.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.3A2.9 2.9 0 0 0 8.5 20z" fill="#FBF7F0"/><path d="M8.5 20h8.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.3A2.9 2.9 0 0 0 8.5 20z" fill="currentColor" fill-opacity="0.15"/></svg>
           Météo
         </h2>
-        <span class="carte-info">Saint-Nazaire</span>
+        <!-- Clic = changer de ville -->
+        <button type="button" class="carte-info bouton-ville" id="bouton-ville">📍 Saint-Nazaire</button>
       </div>
-      <p class="bientot">Arrive à l'étape 7.</p>
+      <!-- Rempli par meteo.js -->
+      <div class="meteo-contenu" id="meteo-contenu">
+        <p class="bientot">Chargement de la météo…</p>
+      </div>
     </section>
 
     <!-- data-type = la valeur enregistrée dans Supabase, data-objectif = le nombre de ronds -->
@@ -212,20 +218,46 @@
     <p class="seances-erreur" id="anniv-erreur" role="alert"></p>
   </dialog>
 
+  <!-- ============ FENÊTRE MÉTÉO HEURE PAR HEURE ============ -->
+  <dialog class="carte fenetre" id="fenetre-meteo" aria-labelledby="meteo-heures-titre">
+    <div class="carte-entete">
+      <h2 id="meteo-heures-titre">Heure par heure</h2>
+      <button type="button" class="bouton-crayon" id="bouton-fermer-meteo" aria-label="Fermer">✕</button>
+    </div>
+    <ul class="meteo-heures" id="meteo-heures"></ul>
+  </dialog>
+
+  <!-- ============ FENÊTRE CHANGER DE VILLE ============ -->
+  <dialog class="carte fenetre" id="fenetre-ville" aria-labelledby="ville-titre">
+    <div class="carte-entete">
+      <h2 id="ville-titre">Changer de ville</h2>
+      <button type="button" class="bouton-crayon" id="bouton-fermer-ville" aria-label="Fermer">✕</button>
+    </div>
+    <form class="form-ville" id="form-ville">
+      <input class="champ" id="champ-ville" placeholder="Ex. Nantes" aria-label="Nom de la ville" maxlength="80" required>
+      <button type="submit" class="bouton-petit plein">Chercher</button>
+    </form>
+    <ul class="resultats-ville" id="resultats-ville"></ul>
+    <p class="seances-erreur" id="ville-erreur" role="status"></p>
+    <button type="button" class="bouton-petit" id="bouton-ville-defaut">Revenir à Saint-Nazaire</button>
+  </dialog>
+
   <!-- Le JavaScript en dernier : la page est déjà construite quand il s'exécute -->
   <!-- 1. La bibliothèque officielle Supabase (version 2), chargée depuis un CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- 2. L'adresse de TON projet et ta clé publique -->
-  <script src="config.js?v=12"></script>
+  <script src="config.js?v=15"></script>
   <!-- 3. La connexion / déconnexion -->
-  <script src="auth.js?v=12"></script>
+  <script src="auth.js?v=15"></script>
   <!-- 4. La bannière et la date -->
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=15"></script>
   <!-- 5. Les cartes Muscu et Étirements -->
-  <script src="seances.js?v=12"></script>
+  <script src="seances.js?v=15"></script>
   <!-- 6. La carte Livres (après seances.js : elle utilise aujourdhuiParis) -->
-  <script src="livres.js?v=12"></script>
+  <script src="livres.js?v=15"></script>
   <!-- 7. Les anniversaires (après livres.js : utilise dateCourte et creer) -->
-  <script src="anniversaires.js?v=12"></script>
+  <script src="anniversaires.js?v=15"></script>
+  <!-- 8. La météo (Open-Meteo) -->
+  <script src="meteo.js?v=15"></script>
 </body>
 </html>
