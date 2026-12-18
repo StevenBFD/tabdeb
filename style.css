@@ -355,6 +355,56 @@ body {
 .bouton-petit:disabled { opacity: 0.6; cursor: wait; }
 .livre-actions .bouton-petit { align-self: auto; }
 
+/* ---------- Pastille anniversaire (dans la bannière) ---------- */
+.banniere-pastille {
+  margin: 6px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.pastille-ligne {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(251, 245, 234, 0.92);   /* crème, lisible sur ciel clair ou sombre */
+  color: var(--foret);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.pastille-demain { font-weight: 600; font-size: 12px; opacity: 0.95; }
+
+/* ---------- Fenêtre Anniversaires ---------- */
+.fenetre {
+  --couleur: var(--terracotta);
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border: 0;
+  color: var(--texte);
+  background: #FBF7F0;                     /* plein (pas transparent) par-dessus la page */
+}
+/* Fermée = cachée. Sans cette ligne, le "display: flex" de .carte
+   forçait la fenêtre à rester visible, même fermée. */
+.fenetre:not([open]) { display: none; }
+.fenetre::backdrop { background: rgba(47, 74, 58, 0.35); }   /* voile vert forêt derrière */
+
+.liste-anniv { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.anniv-ligne {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #E8E0D0;
+  font-size: 15px;
+}
+.anniv-ligne:last-child { border-bottom: 0; }
+.anniv-texte { flex: 1; }
+.anniv-texte strong { color: var(--foret); }
+.anniv-quand { font-size: 13px; color: var(--texte-doux); flex-shrink: 0; }
+
+.pied { gap: 10px; flex-wrap: wrap; }
+
 /* =========================================================
    6. ÉCRAN DE CONNEXION
    ========================================================= */
